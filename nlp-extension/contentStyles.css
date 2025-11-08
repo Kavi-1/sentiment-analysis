@@ -1,0 +1,38 @@
+#nlp-panel {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    width: 380px;
+    max-height: 60vh;
+    background: #fff;
+    color: #111;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+}
+
+#nlp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    border-bottom: 1px solid #eee;
+    font-weight: 600;
+}
+
+#nlp-close {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#nlp-body {
+    padding: 8px 10px;
+    margin: 0;
+    font-size: 12px;
+    overflow: auto;
+}

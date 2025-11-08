@@ -1,0 +1,48 @@
+{
+    "manifest_version": 3,
+    "name": "In-Page NLP Analyzer",
+    "version": "1.0.0",
+    "description": "Highlight text to see sentiment, emotions, summary, NER, intent, and token-level explainability.",
+    "permissions": [
+        "contextMenus",
+        "activeTab",
+        "storage"
+    ],
+    "host_permissions": [
+        "http://localhost:8000/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_title": "NLP Analyzer",
+        "default_popup": "popup.html"
+    },
+    "icons": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "contentScript.js"
+            ],
+            "css": [
+                "contentStyles.css"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "commands": {
+        "analyze-selection": {
+            "suggested_key": {
+                "default": "Alt+Shift+A"
+            },
+            "description": "Analyze current text selection"
+        }
+    }
+}
